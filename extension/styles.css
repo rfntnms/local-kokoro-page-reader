@@ -1,0 +1,19 @@
+.local-kokoro-reader-segment {
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.local-kokoro-reader-segment:hover {
+  box-shadow: inset 0 -2px 0 rgba(19, 123, 93, 0.45);
+}
+
+.local-kokoro-reader-segment.local-kokoro-reader-read {
+  background-color: rgba(116, 193, 168, 0.16) !important;
+}
+
+.local-kokoro-reader-segment.local-kokoro-reader-active {
+  background-color: #ffe071 !important;
+  color: #161b1d !important;
+  box-shadow: 0 0 0 2px rgba(255, 196, 0, 0.3) !important;
+}

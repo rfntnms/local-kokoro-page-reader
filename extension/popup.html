@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page Reader</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">LOCAL KOKORO</p>
+          <h1>Page Reader</h1>
+        </div>
+        <span id="state-dot" class="state-dot" aria-hidden="true"></span>
+      </header>
+
+      <label for="reading-source">Read from</label>
+      <select id="reading-source">
+        <option value="article">Main article</option>
+        <option value="selection">Selected text</option>
+      </select>
+
+      <div class="section-gap"></div>
+      <label for="voice">Voice</label>
+      <select id="voice">
+        <option value="af_heart">Heart (American female)</option>
+        <option value="af_bella">Bella (American female)</option>
+        <option value="af_jessica">Jessica (American female)</option>
+        <option value="am_adam">Adam (American male)</option>
+        <option value="bf_emma">Emma (British female)</option>
+        <option value="bm_george">George (British male)</option>
+      </select>
+
+      <div class="speed-control">
+        <div class="control-label">
+          <label for="speed">Speed</label>
+          <output id="speed-value" for="speed">1.00x</output>
+        </div>
+        <input id="speed" type="range" min="0.5" max="2" step="0.05" value="1">
+        <div class="range-scale" aria-hidden="true">
+          <span>0.5x</span>
+          <span>1.0x</span>
+          <span>2.0x</span>
+        </div>
+      </div>
+
+      <label for="highlight-mode">Highlight</label>
+      <select id="highlight-mode">
+        <option value="word">Word</option>
+        <option value="sentence">Sentence</option>
+      </select>
+
+      <div class="section-gap"></div>
+
+      <label for="sync-offset">Highlight sync</label>
+      <select id="sync-offset">
+        <option value="0.4">Earlier by 0.4s</option>
+        <option value="0.2">Earlier by 0.2s</option>
+        <option value="0" selected>Auto (native timing)</option>
+        <option value="-0.2">Later by 0.2s</option>
+        <option value="-0.4">Later by 0.4s</option>
+      </select>
+
+      <div class="section-gap"></div>
+
+      <button id="read" class="primary" type="button">Read main article</button>
+      <div class="transport">
+        <button id="play-pause" type="button" disabled>Play</button>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
